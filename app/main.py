@@ -23,7 +23,7 @@ DB_PATH = DATA_DIR / "civiceye.db"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(exist_ok=True)
 
-app = FastAPI(title="CivicEye", description="A community civic issue reporting demo")
+app = FastAPI(title="NagarSaathi", description="A community civic issue reporting prototype")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 

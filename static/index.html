@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f2">
-  <title>CivicEye — Make your neighbourhood visible</title>
+  <meta name="theme-color" content="#286247">
+  <meta name="description" content="NagarSaathi helps neighbours report local issues, share useful details, and follow community updates.">
+  <title>NagarSaathi — Make your neighbourhood visible</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">C</span><span>Civic<span class="brand-light">Eye</span><small>COMMUNITY ISSUE DESK</small></span></a>
+    <a class="brand" href="/" aria-label="NagarSaathi home"><span class="brand-mark">N</span><span>Nagar<span class="brand-light">Saathi</span><small>COMMUNITY ISSUE DESK</small></span></a>
     <div class="topbar-note"><span class="live-dot"></span> Community demo · not an official government service</div>
   </header>
 
@@ -37,6 +38,17 @@
 
           <label class="field-label" for="description">Describe the problem</label>
           <textarea id="description" name="description" maxlength="2000" rows="4" placeholder="What is wrong? Add details that could help someone understand the issue." required></textarea>
+          <div class="voice-controls">
+            <label for="voice-language">Dictate in</label>
+            <select id="voice-language" aria-label="Speech recognition language">
+              <option value="en-IN">English (India)</option>
+              <option value="te-IN">Telugu</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="ta-IN">Tamil</option>
+            </select>
+            <button id="voice-button" class="voice-button" type="button" aria-pressed="false"><span aria-hidden="true">●</span><span>Dictate</span></button>
+          </div>
+          <p id="voice-help" class="voice-help" aria-live="polite">Optional: your browser’s speech service transcribes a draft. Review the text before submitting; this app does not store audio.</p>
 
           <label class="field-label" for="photo">Photo <span class="optional">OPTIONAL · JPG, PNG OR WEBP · UP TO 8 MB</span></label>
           <label class="upload-box" for="photo"><span class="upload-icon">＋</span><span><b id="photo-label">Add a photo</b><small>A clear photo helps others understand the issue</small></span><span class="upload-arrow">↗</span></label><input class="visually-hidden" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
@@ -57,7 +69,7 @@
     </div>
   </main>
 
-  <footer><a class="brand footer-brand" href="/"><span class="brand-mark">C</span><span>Civic<span class="brand-light">Eye</span></span></a><span>Built for the community, one block at a time.</span><span>Hackathon prototype · Not an official service</span></footer>
+  <footer><a class="brand footer-brand" href="/" aria-label="NagarSaathi home"><span class="brand-mark">N</span><span>Nagar<span class="brand-light">Saathi</span></span></a><span>Built for the community, one block at a time.</span><span>Hackathon prototype · Not an official service</span></footer>
   <script src="/static/app.js" defer></script>
 </body>
 </html>

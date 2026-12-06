@@ -1,6 +1,6 @@
-# CivicEye
+# NagarSaathi
 
-**CivicEye makes neighbourhood issues visible.** Residents can submit a civic issue with a category, place or landmark, description, and optional photo. A shared dashboard shows reports and their progress. This is a hackathon prototype, not an official government service; it does not dispatch work or verify that an issue has been resolved.
+**NagarSaathi makes neighbourhood issues visible.** Residents can submit a civic issue with a category, place or landmark, description, and optional photo. A shared dashboard shows reports and their progress. Optional browser-based voice dictation can help draft a report in English, Telugu, Hindi, or Tamil when supported by the browser. This is a hackathon prototype, not an official government service; it does not dispatch work or verify that an issue has been resolved.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ AI triage is advisory and only receives the selected category and report text, n
 
 ## Deploy a demo on Render
 
-Render can run this FastAPI app from a GitHub repository. In Render, create a **Web Service**, connect the CivicEye repository, and use:
+Render can run this FastAPI app from a GitHub repository. In Render, create a **Web Service**, connect the NagarSaathi repository, and use:
 
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
@@ -39,6 +39,7 @@ After deployment, open the `onrender.com` URL, submit a fictional test report, r
 ## MVP features
 
 - Report form for title, category, description, place or landmark, and optional JPG/PNG/WebP photo (8 MB limit).
+- Optional browser-based speech-to-text draft input in English, Telugu, Hindi, or Tamil where supported; residents review the transcription before submitting.
 - SQLite-backed report list with submitted, in-progress, and resolved statuses, plus status and category filters.
 - Community dashboard counts, a summary of commonly reported typed landmarks, category and status filters, refresh, and demo status editing.
 - Optional AI-generated short summary and priority hint, with a no-key fallback.
@@ -56,7 +57,7 @@ After deployment, open the `onrender.com` URL, submit a fictional test report, r
 | 6 | Prepare sample data, rehearse the demo, and document privacy, limitations, and next steps. |
 | 7 | Freeze features, run the demo end to end, polish the submission, and present. |
 
-Keep the scope honest: an official municipal workflow would require a real partner, permissions, and an agreed integration. Present CivicEye as a community reporting prototype until then.
+Keep the scope honest: an official municipal workflow would require a real partner, permissions, and an agreed integration. Present NagarSaathi as a community reporting prototype until then.
 
 ## Deployment timing and readiness
 
@@ -85,7 +86,7 @@ Use fictional or consented sample data in a public demo. Do not upload faces, li
 
 **Problem:** Small neighbourhood issues are easy to overlook when residents cannot submit clear reports or see what happened afterward.
 
-**Solution:** CivicEye turns a photo, category, description, and chosen landmark into a shared community report. Neighbours can see progress, while optional AI triage adds a short summary and an advisory priority hint.
+**Solution:** NagarSaathi turns a photo, category, description, and chosen landmark into a shared community report. Neighbours can see progress, while optional AI triage adds a short summary and an advisory priority hint. Optional browser speech recognition can help draft the description; residents review it before submitting.
 
 **Impact:** A simple, visible record can help communities coordinate attention and communicate local needs. The prototype demonstrates that loop without implying official receipt or resolution.
 

@@ -5,6 +5,11 @@ const filter = document.querySelector('#status-filter');
 const categoryFilter = document.querySelector('#category-filter');
 const fileInput = document.querySelector('#photo');
 const areaBars = document.querySelector('#area-bars');
+const descriptionInput = document.querySelector('#description');
+const voiceButton = document.querySelector('#voice-button');
+const voiceLanguage = document.querySelector('#voice-language');
+const voiceHelp = document.querySelector('#voice-help');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prettyTime = (value) => {
@@ -42,6 +47,59 @@ fileInput.addEventListener('change', () => {
   document.querySelector('#photo-label').textContent = fileInput.files[0]?.name || 'Add a photo';
 });
 
+if (!SpeechRecognition) {
+  voiceButton.disabled = true;
+  voiceButton.title = 'Speech recognition is not available in this browser.';
+  voiceHelp.textContent = 'Voice dictation is not available in this browser. You can still type your report.';
+} else {
+  const recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  const setListening = (listening) => {
+    voiceButton.setAttribute('aria-pressed', String(listening));
+    voiceButton.classList.toggle('is-listening', listening);
+    voiceButton.querySelector('span:last-child').textContent = listening ? 'Stop' : 'Dictate';
+  };
+
+  recognition.onstart = () => {
+    setListening(true);
+    voiceHelp.textContent = 'Listening in ' + voiceLanguage.options[voiceLanguage.selectedIndex].text + '. Speak clearly, then review the transcription.';
+  };
+  recognition.onresult = (event) => {
+    const transcript = [...event.results].map((result) => result[0].transcript).join(' ').trim();
+    if (transcript) {
+      descriptionInput.value = [descriptionInput.value.trim(), transcript].filter(Boolean).join(' ');
+      descriptionInput.dispatchEvent(new Event('input', {bubbles: true}));
+      descriptionInput.focus();
+      voiceHelp.textContent = 'Draft added. Check names, places, and details before submitting.';
+    }
+  };
+  recognition.onerror = (event) => {
+    const messages = {
+      'not-allowed': 'Microphone access was blocked. Allow it in your browser settings or type the report.',
+      'service-not-allowed': 'The browser speech service is unavailable. You can type the report instead.',
+      'no-speech': 'No speech was detected. Try again or type the report.',
+      network: 'Speech recognition needs a network connection. You can type the report instead.'
+    };
+    voiceHelp.textContent = messages[event.error] || 'Voice dictation stopped. You can continue by typing.';
+  };
+  recognition.onend = () => setListening(false);
+
+  voiceButton.addEventListener('click', () => {
+    if (voiceButton.getAttribute('aria-pressed') === 'true') {
+      recognition.stop();
+      return;
+    }
+    recognition.lang = voiceLanguage.value;
+    try {
+      recognition.start();
+    } catch {
+      voiceHelp.textContent = 'Dictation is already starting. Please wait a moment.';
+    }
+  });
+}
+
 async function loadReports() {
   try {
     const response = await fetch('/api/reports');
@@ -70,8 +128,9 @@ async function loadReports() {
         <div class="report-top"><div><h3 class="report-title">${esc(report.title)}</h3><div class="report-meta"><span class="category-tag">${esc(report.category)}</span><span>${esc(prettyTime(report.created_at))}</span></div></div><span class="status-tag ${statusClass(report.status)}">${esc(report.status)}</span></div>
         <p class="report-desc">${esc(report.description)}</p>
         ${report.photo_url ? `<img class="report-photo" src="${esc(report.photo_url)}" alt="Photo attached to ${esc(report.title)}" loading="lazy">` : ''}
-        <div class="report-bottom"><span class="report-location">${esc(report.location)}</span><span class="priority ${report.priority === 'High' ? 'high' : ''}">${report.priority === 'High' ? '● HIGH PRIORITY' : 'COMMUNITY REPORT'}</span></div>
-        <div class="report-bottom"><span class="report-location">${esc(report.ai_summary)}</span><label><span class="visually-hidden">Update report status</span><select class="status-select" data-report-id="${report.id}" aria-label="Update status for ${esc(report.title)}"><option ${report.status === 'Submitted' ? 'selected' : ''}>Submitted</option><option ${report.status === 'In progress' ? 'selected' : ''}>In progress</option><option ${report.status === 'Resolved' ? 'selected' : ''}>Resolved</option></select></label></div>
+        <div class="report-bottom"><span class="report-location">${esc(report.location)}</span></div>
+        <div class="report-insight"><div><span class="insight-label">Triage hint · unverified</span><p>${esc(report.ai_summary || 'No summary available.')}</p></div><span class="priority ${report.priority === 'High' ? 'high' : ''}">${report.priority === 'High' ? '● HIGH' : 'NORMAL'}</span></div>
+        <div class="report-bottom status-row"><span class="status-help">Demo status · community updated</span><label><span class="visually-hidden">Update report status</span><select class="status-select" data-report-id="${report.id}" aria-label="Update status for ${esc(report.title)}"><option ${report.status === 'Submitted' ? 'selected' : ''}>Submitted</option><option ${report.status === 'In progress' ? 'selected' : ''}>In progress</option><option ${report.status === 'Resolved' ? 'selected' : ''}>Resolved</option></select></label></div>
       </article>`).join('');
   } catch (error) {
     list.innerHTML = '<div class="empty-state"><h3>Reports could not load</h3><p>Check that the app is running, then refresh.</p></div>';
